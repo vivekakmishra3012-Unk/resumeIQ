@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ResumeIQ — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #07070f;
+  --surface: #0f0f1a;
+  --card: #13131e;
+  --card2: #171724;
+  --border: #1e1e32;
+  --border2: #2a2a42;
+  --accent: #6c63ff;
+  --accent2: #ff6b9d;
+  --accent3: #00d4aa;
+  --gold: #ffd166;
+  --text: #eeeef5;
+  --muted: #7777aa;
+  --danger: #ff4d6d;
+  --warning: #ffb347;
+  --success: #06d6a0;
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BG FX */
+.bg-fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+}
+.orb1 { width: 700px; height: 700px; background: rgba(108,99,255,0.1); top: -200px; right: -150px; }
+.orb2 { width: 500px; height: 500px; background: rgba(255,107,157,0.07); bottom: -100px; left: -150px; }
+.orb3 { width: 300px; height: 300px; background: rgba(0,212,170,0.05); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(108,99,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108,99,255,0.035) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  height: 68px;
+  background: rgba(7,7,15,0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-left { display: flex; align-items: center; gap: 32px; }
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+}
+.logo-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.logo-name span {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-badge {
+  background: rgba(108,99,255,0.12);
+  border: 1px solid rgba(108,99,255,0.25);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.user-chip {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 24px;
+  padding: 6px 16px 6px 6px;
+}
+.user-avatar {
+  width: 30px; height: 30px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+.user-name { font-size: 0.85rem; font-weight: 500; color: var(--text); }
+.btn-logout {
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 8px 16px;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-logout:hover { border-color: var(--danger); color: var(--danger); }
+
+/* PAGE */
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 28px 80px;
+}
+
+/* HERO BANNER */
+.hero-banner {
+  text-align: center;
+  padding: 60px 20px 48px;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(255,107,157,0.1));
+  border: 1px solid rgba(108,99,255,0.2);
+  border-radius: 20px;
+  padding: 6px 18px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+}
+.hero-eyebrow .pulse {
+  width: 7px; height: 7px;
+  background: var(--accent3);
+  border-radius: 50%;
+  animation: pulseAnim 2s ease infinite;
+}
+@keyframes pulseAnim { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.hero-title .g1 { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hero-title .g2 { background: linear-gradient(90deg, var(--accent2), var(--accent3)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hero-sub { color: var(--muted); font-size: 1rem; max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+/* STATS STRIP */
+.stats-strip {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 0 0 44px;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.stat-item {
+  flex: 1;
+  text-align: center;
+  padding: 20px 16px;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+}
+.stat-lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+
+/* TABS */
+.tab-bar {
+  display: flex;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 6px;
+  margin-bottom: 28px;
+  gap: 6px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--accent), #8b83ff);
+  color: #fff;
+  box-shadow: 0 4px 24px rgba(108,99,255,0.4);
+}
+.tab-btn.active.pink {
+  background: linear-gradient(135deg, var(--accent2), #ff8fab);
+  box-shadow: 0 4px 24px rgba(255,107,157,0.4);
+}
+.tab-btn:hover:not(.active) { color: var(--text); background: rgba(255,255,255,0.04); }
+.tab-badge {
+  background: rgba(255,255,255,0.2);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.7rem;
+}
+
+/* PANEL */
+.panel { display: none; }
+.panel.active { display: block; animation: fadeUp 0.35s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+
+/* CARD */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.card-glow {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+}
+.card-glow.pink { background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3)); }
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.title-icon {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.ti-purple { background: rgba(108,99,255,0.15); }
+.ti-pink { background: rgba(255,107,157,0.15); }
+.ti-teal { background: rgba(0,212,170,0.15); }
+.ti-gold { background: rgba(255,209,102,0.15); }
+
+/* DROP ZONE */
+.drop-zone {
+  border: 2px dashed var(--border2);
+  border-radius: 14px;
+  padding: 52px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  background: rgba(108,99,255,0.02);
+}
+.drop-zone:hover, .drop-zone.dragover {
+  border-color: var(--accent);
+  background: rgba(108,99,255,0.06);
+  transform: scale(1.01);
+}
+.drop-zone input[type="file"] {
+  position: absolute; inset: 0;
+  opacity: 0; cursor: pointer;
+  width: 100%; height: 100%;
+}
+.drop-icon {
+  font-size: 3.5rem;
+  margin-bottom: 14px;
+  display: block;
+  filter: drop-shadow(0 0 20px rgba(108,99,255,0.4));
+  animation: floatIcon 3s ease-in-out infinite;
+}
+@keyframes floatIcon { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.drop-main { font-size: 1.05rem; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+.drop-main span { color: var(--accent); }
+.drop-hint { font-size: 0.8rem; color: var(--muted); }
+
+.file-pill {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  background: rgba(6,214,160,0.08);
+  border: 1px solid rgba(6,214,160,0.25);
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin-top: 14px;
+  font-size: 0.88rem;
+}
+.file-pill.show { display: flex; }
+.file-pill .pill-name { color: var(--success); font-weight: 500; flex: 1; }
+.file-pill .pill-remove {
+  background: none; border: none;
+  color: var(--muted); cursor: pointer; font-size: 1rem;
+  transition: color 0.2s;
+}
+.file-pill .pill-remove:hover { color: var(--danger); }
+
+/* FORM GRID */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media(max-width:640px){ .form-grid { grid-template-columns: 1fr; } }
+
+.field {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.field label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.field input {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: 11px;
+  padding: 13px 16px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.12);
+}
+.field input::placeholder { color: #33334a; }
+
+/* BUTTON */
+.btn-analyse {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--accent), #8b83ff);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 28px rgba(108,99,255,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+}
+.btn-analyse::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%;
+  width: 40%; height: 200%;
+  background: rgba(255,255,255,0.1);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+.btn-analyse:hover::before { left: 120%; }
+.btn-analyse:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(108,99,255,0.6); }
+.btn-analyse:active { transform: none; }
+.btn-analyse:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn-analyse.pink {
+  background: linear-gradient(135deg, var(--accent2), #ff8fab);
+  box-shadow: 0 4px 28px rgba(255,107,157,0.45);
+}
+.btn-analyse.pink:hover { box-shadow: 0 10px 40px rgba(255,107,157,0.6); }
+
+.btn-spinner {
+  display: none;
+  width: 20px; height: 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+.btn-analyse.loading .btn-spinner { display: block; }
+.btn-analyse.loading .btn-label { display: none; }
+
+/* ERROR */
+.err-box {
+  display: none;
+  background: rgba(255,77,109,0.08);
+  border: 1px solid rgba(255,77,109,0.25);
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: var(--danger);
+  font-size: 0.87rem;
+  margin-top: 16px;
+  align-items: center;
+  gap: 10px;
+}
+.err-box.show { display: flex; }
+
+/* LOADER */
+.loader-section {
+  display: none;
+  text-align: center;
+  padding: 60px 20px;
+}
+.loader-section.show { display: block; animation: fadeUp 0.3s ease; }
+.big-spinner {
+  width: 64px; height: 64px;
+  border: 4px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  margin: 0 auto 24px;
+}
+.big-spinner.pink { border-top-color: var(--accent2); }
+.loader-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.loader-dots { display: flex; justify-content: center; gap: 6px; margin-top: 20px; }
+.dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: bounce 1.2s ease infinite; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
+
+/* RESULTS */
+.results { display: none; }
+.results.show { display: block; animation: fadeUp 0.4s ease; }
+
+/* SCORE HERO */
+.score-hero {
+  background: linear-gradient(135deg, var(--card) 0%, rgba(108,99,255,0.08) 100%);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 36px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+.score-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+}
+.score-hero::after {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(108,99,255,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.ring-wrap { position: relative; width: 180px; height: 180px; flex-shrink: 0; }
+svg.ring { transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--border2); stroke-width: 12; }
+.ring-fill { fill: none; stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 1.4s cubic-bezier(.17,.67,.35,.99); }
+.ring-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.ring-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.ring-lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 2px; }
+.ring-grade { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-top: 6px; }
+
+.score-meta { flex: 1; min-width: 220px; }
+.score-meta h2 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 12px; }
+.overview { color: var(--muted); line-height: 1.75; font-size: 0.95rem; }
+
+/* SECTION BARS */
+.bars { display: flex; flex-direction: column; gap: 14px; }
+.bar-row { display: flex; align-items: center; gap: 14px; }
+.bar-lbl { min-width: 120px; font-size: 0.8rem; color: var(--muted); text-transform: capitalize; }
+.bar-track { flex:1; height: 10px; background: var(--surface); border-radius: 5px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 5px; transition: width 1.1s cubic-bezier(.17,.67,.35,.99); width: 0; }
+.bar-val { min-width: 32px; text-align: right; font-size: 0.82rem; font-weight: 700; }
+
+/* TAGS */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.t-purple { background: rgba(108,99,255,0.12); color: var(--accent); border: 1px solid rgba(108,99,255,0.2); }
+.t-green { background: rgba(6,214,160,0.1); color: var(--success); border: 1px solid rgba(6,214,160,0.18); }
+.t-red { background: rgba(255,77,109,0.1); color: var(--danger); border: 1px solid rgba(255,77,109,0.18); }
+.t-yellow { background: rgba(255,179,71,0.1); color: var(--warning); border: 1px solid rgba(255,179,71,0.18); }
+.t-gold { background: rgba(255,209,102,0.1); color: var(--gold); border: 1px solid rgba(255,209,102,0.18); }
+
+/* ISSUE CARDS */
+.issue-card {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 20px 22px;
+  margin-bottom: 12px;
+  border-left: 4px solid var(--danger);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.issue-card:hover { transform: translateX(5px); box-shadow: -4px 0 20px rgba(108,99,255,0.1); }
+.issue-card.medium { border-left-color: var(--warning); }
+.issue-card.low { border-left-color: var(--muted); }
+.issue-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.issue-section-name { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; }
+.impact-pill {
+  font-size: 0.68rem;
+  padding: 3px 10px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.ip-high { background: rgba(255,77,109,0.12); color: var(--danger); }
+.ip-medium { background: rgba(255,179,71,0.12); color: var(--warning); }
+.ip-low { background: rgba(136,136,170,0.12); color: var(--muted); }
+.ip-critical { background: rgba(255,77,109,0.12); color: var(--danger); }
+.issue-problem { color: var(--muted); font-size: 0.87rem; margin-bottom: 10px; line-height: 1.6; }
+.issue-fix {
+  background: rgba(6,214,160,0.07);
+  border: 1px solid rgba(6,214,160,0.18);
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--success);
+  line-height: 1.5;
+}
+
+/* LIST ROWS */
+.list-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(30,30,50,0.8);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.list-row:last-child { border-bottom: none; }
+.li-icon { flex-shrink: 0; margin-top: 1px; }
+
+/* GRID */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media(max-width:680px){ .g2 { grid-template-columns: 1fr; } }
+
+/* MATCH HERO */
+.match-hero {
+  background: linear-gradient(135deg, var(--card), rgba(255,107,157,0.07));
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 36px;
+  margin-bottom: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.match-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3));
+}
+.match-pct {
+  font-family: 'Syne', sans-serif;
+  font-size: 5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.match-bar-track {
+  height: 14px;
+  background: var(--surface);
+  border-radius: 7px;
+  overflow: hidden;
+  max-width: 400px;
+  margin: 0 auto 12px;
+}
+.match-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent2), var(--accent));
+  border-radius: 7px;
+  transition: width 1.3s cubic-bezier(.17,.67,.35,.99);
+  width: 0;
+}
+.match-sub { font-size: 0.85rem; color: var(--muted); }
+
+/* INSIGHT BOX */
+.insight-box {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+}
+.insight-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 7px; }
+.insight-body { font-size: 0.88rem; line-height: 1.65; color: var(--text); }
+
+/* PROJECTED */
+.projected {
+  background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(255,107,157,0.08));
+  border: 1px solid rgba(108,99,255,0.2);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.proj-row { display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 16px; }
+.proj-num { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; }
+.proj-arrow { font-size: 2rem; color: var(--success); }
+.proj-rec { color: var(--muted); font-size: 0.9rem; line-height: 1.7; max-width: 520px; margin: 0 auto; }
+
+/* DIVIDER */
+.section-div {
+  display: flex; align-items: center; gap: 12px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 16px 0 14px;
+}
+.section-div::before, .section-div::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* RESPONSIVE NAV */
+@media(max-width:600px){ nav { padding: 0 20px; } .page { padding: 0 16px 60px; } }
+</style>
+</head>
+<body>
+
+<div class="bg-fx">
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+  <div class="grid-bg"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a class="logo" href="/app">
+      <div class="logo-icon">✦</div>
+      <div class="logo-name">Resume<span>IQ</span></div>
+    </a>
+    <div class="nav-badge">✦ AI Powered</div>
+  </div>
+  <div class="nav-right">
+    <div class="user-chip">
+      <div class="user-avatar" id="user-avatar">?</div>
+      <div class="user-name" id="user-name">Loading…</div>
+    </div>
+    <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero-banner">
+    <div class="hero-eyebrow"><div class="pulse"></div> AI Resume Intelligence</div>
+    <h1 class="hero-title">
+      Analyse. Optimise.<br>
+      <span class="g1">Get Hired.</span>
+    </h1>
+    <p class="hero-sub">Upload your resume and let our AI give you a real ATS score with specific, actionable improvements — or target your dream company directly.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat-item"><span class="stat-num">95%</span><div class="stat-lbl">ATS Pass Rate</div></div>
+    <div class="stat-item"><span class="stat-num">2x</span><div class="stat-lbl">More Interviews</div></div>
+    <div class="stat-item"><span class="stat-num">60s</span><div class="stat-lbl">Analysis Time</div></div>
+    <div class="stat-item"><span class="stat-num">∞</span><div class="stat-lbl">Companies</div></div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-bar">
+    <button class="tab-btn active" id="tab-basic" onclick="switchTab('basic')">
+      📊 Quick Analysis <span class="tab-badge">Free</span>
+    </button>
+    <button class="tab-btn" id="tab-targeted" onclick="switchTab('targeted')">
+      🎯 Targeted Analysis <span class="tab-badge">Pro</span>
+    </button>
+  </div>
+
+  <!-- ══ BASIC PANEL ══ -->
+  <div class="panel active" id="panel-basic">
+    <div class="card">
+      <div class="card-glow"></div>
+      <div class="card-title">
+        <div class="title-icon ti-purple">📄</div>
+        Upload Your Resume
+      </div>
+      <div class="drop-zone" id="b-drop">
+        <input type="file" id="b-file" accept=".pdf"/>
+        <span class="drop-icon">📄</span>
+        <div class="drop-main"><span>Click to upload</span> or drag & drop</div>
+        <div class="drop-hint">PDF only · Max 10MB · Text-based PDFs only</div>
+      </div>
+      <div class="file-pill" id="b-pill">
+        <span>📎</span>
+        <span class="pill-name" id="b-pill-name"></span>
+        <button class="pill-remove" onclick="clearFile('b-file','b-pill','b-drop')">✕</button>
+      </div>
+      <div class="err-box" id="b-err"><span>⚠️</span><span id="b-err-txt"></span></div>
+      <button class="btn-analyse" id="b-btn" onclick="runBasic()">
+        <div class="btn-spinner"></div>
+        <span class="btn-label">⚡ Analyse My Resume</span>
+      </button>
+    </div>
+
+    <div class="loader-section" id="b-loader">
+      <div class="big-spinner"></div>
+      <div class="loader-title">Analysing your resume…</div>
+      <p style="color:var(--muted);font-size:0.9rem">Checking ATS compatibility, keywords, formatting & more</p>
+      <div class="loader-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+
+    <div class="results" id="b-results"></div>
+  </div>
+
+  <!-- ══ TARGETED PANEL ══ -->
+  <div class="panel" id="panel-targeted">
+    <div class="card">
+      <div class="card-glow pink"></div>
+      <div class="card-title">
+        <div class="title-icon ti-pink">🎯</div>
+        Target Your Dream Company
+      </div>
+      <div class="drop-zone" id="t-drop" style="border-color:rgba(255,107,157,0.25)">
+        <input type="file" id="t-file" accept=".pdf"/>
+        <span class="drop-icon" style="filter:drop-shadow(0 0 20px rgba(255,107,157,0.4))">📄</span>
+        <div class="drop-main"><span style="color:var(--accent2)">Click to upload</span> or drag & drop</div>
+        <div class="drop-hint">PDF only · Max 10MB</div>
+      </div>
+      <div class="file-pill" id="t-pill" style="border-color:rgba(255,107,157,0.25);background:rgba(255,107,157,0.06)">
+        <span>📎</span>
+        <span class="pill-name" id="t-pill-name" style="color:var(--accent2)"></span>
+        <button class="pill-remove" onclick="clearFile('t-file','t-pill','t-drop')">✕</button>
+      </div>
+      <div class="form-grid" style="margin-top:20px">
+        <div class="field">
+          <label>Target Job Role</label>
+          <input type="text" id="t-role" placeholder="e.g. Senior Backend Engineer"/>
+        </div>
+        <div class="field">
+          <label>Company Name</label>
+          <input type="text" id="t-company" placeholder="e.g. Google, Infosys, Zomato"/>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label>Your Experience Level</label>
+        <input type="text" id="t-exp" placeholder="e.g. 3 years in full-stack development"/>
+      </div>
+      <div class="err-box" id="t-err" style="margin-top:14px"><span>⚠️</span><span id="t-err-txt"></span></div>
+      <button class="btn-analyse pink" id="t-btn" onclick="runTargeted()">
+        <div class="btn-spinner"></div>
+        <span class="btn-label">🔍 Analyse for This Company</span>
+      </button>
+    </div>
+
+    <div class="loader-section" id="t-loader">
+      <div class="big-spinner pink"></div>
+      <div class="loader-title">Researching + Analysing…</div>
+      <p style="color:var(--muted);font-size:0.9rem">Looking up company culture, ATS keywords & hiring patterns</p>
+      <div class="loader-dots">
+        <div class="dot" style="background:var(--accent2)"></div>
+        <div class="dot" style="background:var(--accent2)"></div>
+        <div class="dot" style="background:var(--accent2)"></div>
+      </div>
+    </div>
+
+    <div class="results" id="t-results"></div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+// ── Auth Guard ────────────────────────────────────────────────────────────────
+(async () => {
+  try {
+    const r = await fetch('/api/me');
+    const d = await r.json();
+    if (!d.logged_in) { window.location.href = '/auth'; return; }
+    const name = d.user.name;
+    document.getElementById('user-name').textContent = name;
+    document.getElementById('user-avatar').textContent = name.charAt(0).toUpperCase();
+  } catch(e) { window.location.href = '/auth'; }
+})();
+
+// ── Logout ────────────────────────────────────────────────────────────────────
+async function doLogout() {
+  await fetch('/api/logout', { method: 'POST' });
+  window.location.href = '/auth';
+}
+
+// ── Tab switch ────────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  const isBasic = tab === 'basic';
+  document.getElementById('tab-basic').classList.toggle('active', isBasic);
+  document.getElementById('tab-targeted').classList.toggle('active', !isBasic);
+  document.getElementById('tab-basic').classList.remove('pink');
+  if (!isBasic) document.getElementById('tab-targeted').classList.add('pink');
+  document.getElementById('panel-basic').classList.toggle('active', isBasic);
+  document.getElementById('panel-targeted').classList.toggle('active', !isBasic);
+}
+
+// ── File helpers ──────────────────────────────────────────────────────────────
+function setupDrop(inputId, dropId, pillId, nameId) {
+  const input = document.getElementById(inputId);
+  const drop = document.getElementById(dropId);
+  const pill = document.getElementById(pillId);
+  const name = document.getElementById(nameId);
+  input.addEventListener('change', () => {
+    if (input.files[0]) {
+      name.textContent = input.files[0].name;
+      pill.classList.add('show');
+    }
+  });
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('dragover'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+  drop.addEventListener('drop', e => {
+    e.preventDefault(); drop.classList.remove('dragover');
+    const f = e.dataTransfer.files[0];
+    if (f && f.name.endsWith('.pdf')) {
+      const dt = new DataTransfer(); dt.items.add(f); input.files = dt.files;
+      name.textContent = f.name; pill.classList.add('show');
+    }
+  });
+}
+setupDrop('b-file','b-drop','b-pill','b-pill-name');
+setupDrop('t-file','t-drop','t-pill','t-pill-name');
+
+function clearFile(inputId, pillId, dropId) {
+  document.getElementById(inputId).value = '';
+  document.getElementById(pillId).classList.remove('show');
+}
+
+// ── Utilities ─────────────────────────────────────────────────────────────────
+function getColor(score) {
+  if (score >= 80) return 'var(--success)';
+  if (score >= 60) return 'var(--gold)';
+  if (score >= 40) return 'var(--warning)';
+  return 'var(--danger)';
+}
+function showErr(id, txtId, msg) {
+  document.getElementById(txtId).textContent = msg;
+  document.getElementById(id).classList.add('show');
+}
+function hideErr(id) { document.getElementById(id).classList.remove('show'); }
+
+function animateRing(svgId, score) {
+  const r = 80, circ = 2 * Math.PI * r;
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  const fill = svg.querySelector('.ring-fill');
+  fill.setAttribute('stroke', getColor(score));
+  fill.style.strokeDasharray = circ;
+  fill.style.strokeDashoffset = circ;
+  requestAnimationFrame(() => setTimeout(() => {
+    fill.style.strokeDashoffset = circ - (score/100)*circ;
+  }, 150));
+}
+function animateBars() {
+  document.querySelectorAll('.bar-fill[data-pct]').forEach(b => {
+    const pct = parseInt(b.dataset.pct);
+    b.style.background = getColor(pct * 10);
+    setTimeout(() => { b.style.width = (pct * 10) + '%'; }, 200);
+  });
+}
+function animateMatchBar(pct) {
+  setTimeout(() => {
+    document.querySelectorAll('.match-bar-fill').forEach(b => { b.style.width = pct + '%'; });
+  }, 200);
+}
+
+// ── BASIC ─────────────────────────────────────────────────────────────────────
+async function runBasic() {
+  hideErr('b-err');
+  const file = document.getElementById('b-file').files[0];
+  if (!file) return showErr('b-err','b-err-txt','Please upload your resume PDF.');
+
+  const btn = document.getElementById('b-btn');
+  btn.classList.add('loading'); btn.disabled = true;
+  document.getElementById('b-loader').classList.add('show');
+  document.getElementById('b-results').classList.remove('show');
+  document.getElementById('b-results').innerHTML = '';
+
+  const fd = new FormData();
+  fd.append('resume', file);
+
+  try {
+    const resp = await fetch('/api/analyse-basic', { method:'POST', body:fd });
+    const data = await resp.json();
+    if (!resp.ok || data.error) throw new Error(data.error || 'Analysis failed');
+    renderBasic(data);
+  } catch(e) {
+    showErr('b-err','b-err-txt', e.message);
+  } finally {
+    btn.classList.remove('loading'); btn.disabled = false;
+    document.getElementById('b-loader').classList.remove('show');
+  }
+}
+
+function renderBasic(d) {
+  const score = d.ats_score || 0;
+  const r = 80, circ = 2 * Math.PI * r;
+
+  const html = `
+    <div class="score-hero">
+      <div class="ring-wrap">
+        <svg class="ring" width="180" height="180" viewBox="0 0 180 180" id="b-ring">
+          <circle class="ring-bg" cx="90" cy="90" r="${r}"/>
+          <circle class="ring-fill" cx="90" cy="90" r="${r}" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"/>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-num" style="color:${getColor(score)}">${score}</span>
+          <span class="ring-lbl">ATS Score</span>
+          <span class="ring-grade" style="color:${getColor(score)}">${d.score_grade||''}</span>
+        </div>
+      </div>
+      <div class="score-meta">
+        <h2>Resume Overview</h2>
+        <p class="overview">${d.overview||''}</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-glow"></div>
+      <div class="card-title"><div class="title-icon ti-purple">📈</div> Section Scores</div>
+      <div class="bars">
+        ${Object.entries(d.section_scores||{}).map(([k,v])=>`
+          <div class="bar-row">
+            <span class="bar-lbl">${k.replace(/_/g,' ')}</span>
+            <div class="bar-track"><div class="bar-fill" data-pct="${v}" style="width:0"></div></div>
+            <span class="bar-val" style="color:${getColor(v*10)}">${v}/10</span>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-title"><div class="title-icon ti-teal">💪</div> Strengths</div>
+        ${(d.strengths||[]).map(s=>`<div class="list-row"><span class="li-icon">✅</span><span>${s}</span></div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-title"><div class="title-icon ti-gold">⚡</div> Quick Wins</div>
+        ${(d.quick_wins||[]).map(q=>`<div class="list-row"><span class="li-icon">🚀</span><span>${q}</span></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-glow"></div>
+      <div class="card-title"><div class="title-icon ti-pink">🔧</div> Issues to Fix</div>
+      ${(d.critical_issues||[]).map(i=>`
+        <div class="issue-card ${i.impact}">
+          <div class="issue-head">
+            <span class="issue-section-name">📌 ${i.section}</span>
+            <span class="impact-pill ip-${i.impact}">${i.impact}</span>
+          </div>
+          <div class="issue-problem">❌ ${i.issue}</div>
+          <div class="issue-fix">✅ <strong>Fix:</strong> ${i.fix}</div>
+        </div>`).join('')}
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-title"><div class="title-icon ti-pink">🔍</div> Missing Keywords</div>
+        <div class="tags">${(d.keywords_missing||[]).map(k=>`<span class="tag t-red">${k}</span>`).join('')}</div>
+      </div>
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-title"><div class="title-icon ti-gold">📝</div> Missing Sections</div>
+        <div class="tags">${(d.missing_sections||[]).map(s=>`<span class="tag t-yellow">${s}</span>`).join('')}</div>
+        ${d.formatting_issues?.length ? `
+          <div class="section-div">Formatting Issues</div>
+          ${d.formatting_issues.map(f=>`<div class="list-row"><span class="li-icon">⚠️</span><span style="color:var(--muted);font-size:0.84rem">${f}</span></div>`).join('')}` : ''}
+      </div>
+    </div>`;
+
+  const wrap = document.getElementById('b-results');
+  wrap.innerHTML = html;
+  wrap.classList.add('show');
+  animateRing('b-ring', score);
+  animateBars();
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── TARGETED ──────────────────────────────────────────────────────────────────
+async function runTargeted() {
+  hideErr('t-err');
+  const file = document.getElementById('t-file').files[0];
+  const role = document.getElementById('t-role').value.trim();
+  const company = document.getElementById('t-company').value.trim();
+  const exp = document.getElementById('t-exp').value.trim();
+  if (!file) return showErr('t-err','t-err-txt','Please upload your resume PDF.');
+  if (!role) return showErr('t-err','t-err-txt','Please enter the target job role.');
+  if (!company) return showErr('t-err','t-err-txt','Please enter the company name.');
+
+  const btn = document.getElementById('t-btn');
+  btn.classList.add('loading'); btn.disabled = true;
+  document.getElementById('t-loader').classList.add('show');
+  document.getElementById('t-results').classList.remove('show');
+  document.getElementById('t-results').innerHTML = '';
+
+  const fd = new FormData();
+  fd.append('resume', file);
+  fd.append('job_role', role);
+  fd.append('company', company);
+  fd.append('experience', exp);
+
+  try {
+    const resp = await fetch('/api/analyse-targeted', { method:'POST', body:fd });
+    const data = await resp.json();
+    if (!resp.ok || data.error) throw new Error(data.error || 'Analysis failed');
+    renderTargeted(data);
+  } catch(e) {
+    showErr('t-err','t-err-txt', e.message);
+  } finally {
+    btn.classList.remove('loading'); btn.disabled = false;
+    document.getElementById('t-loader').classList.remove('show');
+  }
+}
+
+function renderTargeted(d) {
+  const match = d.match_percentage || 0;
+  const ats = d.targeted_ats_score || 0;
+  const proj = d.projected_score_after_changes || 0;
+  const ci = d.company_insights || {};
+  const rma = d.resume_match_analysis || {};
+
+  const changes = [...(d.targeted_changes||[])].sort((a,b)=>{
+    const o = {critical:0,high:1,medium:2};
+    return (o[a.priority]||9)-(o[b.priority]||9);
+  });
+
+  const html = `
+    <div class="match-hero">
+      <div class="match-pct">${match}%</div>
+      <div class="match-bar-track"><div class="match-bar-fill" style="width:0"></div></div>
+      <div class="match-sub">Resume match for <strong>${d.job_role||'this role'}</strong> at <strong>${d.company||'this company'}</strong></div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-glow pink"></div>
+        <div class="card-title"><div class="title-icon ti-purple">📊</div> Targeted ATS Score</div>
+        <div style="text-align:center;padding:12px 0">
+          <div style="font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;color:${getColor(ats)};line-height:1">${ats}</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.08em">Out of 100</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-glow pink"></div>
+        <div class="card-title"><div class="title-icon ti-teal">🏢</div> Key Traits Wanted</div>
+        <div class="tags">${(ci.key_traits||[]).map(t=>`<span class="tag t-purple">✦ ${t}</span>`).join('')}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-glow pink"></div>
+      <div class="card-title"><div class="title-icon ti-pink">🏢</div> ${d.company||'Company'} Insights</div>
+      <div class="insight-box">
+        <div class="insight-lbl">Culture & Values</div>
+        <div class="insight-body">${ci.culture||'—'}</div>
+      </div>
+      <div class="insight-box">
+        <div class="insight-lbl">How They Hire for ${d.job_role||'this role'}</div>
+        <div class="insight-body">${ci.hiring_style||'—'}</div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-glow pink"></div>
+        <div class="card-title"><div class="title-icon ti-teal">✅</div> What Already Matches</div>
+        ${(rma.what_matches||[]).map(m=>`<div class="list-row"><span class="li-icon">✅</span><span>${m}</span></div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="card-glow pink"></div>
+        <div class="card-title"><div class="title-icon ti-pink">❌</div> Critical Gaps</div>
+        ${(rma.critical_gaps||[]).map(g=>`<div class="list-row"><span class="li-icon">🔴</span><span>${g}</span></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-glow pink"></div>
+      <div class="card-title"><div class="title-icon ti-gold">🛠️</div> Exact Changes to Make</div>
+      ${changes.map(ch=>`
+        <div class="issue-card ${ch.priority==='critical'?'high':ch.priority||'medium'}">
+          <div class="issue-head">
+            <span class="issue-section-name">📌 ${ch.section}</span>
+            <span class="impact-pill ip-${ch.priority==='critical'?'high':ch.priority||'medium'}">${ch.priority||'medium'}</span>
+          </div>
+          <div class="issue-problem">❌ ${ch.current_problem}</div>
+          <div class="issue-fix" style="margin-bottom:8px">✅ <strong>Write:</strong> "${ch.exact_change}"</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;padding:0 2px">💡 ${ch.reason}</div>
+        </div>`).join('')}
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-glow pink"></div>
+        <div class="card-title"><div class="title-icon ti-pink">🔑</div> Keywords to Add</div>
+        <div class="tags">${(d.keywords_to_add||[]).map(k=>`<span class="tag t-red">${k}</span>`).join('')}</div>
+        <div class="section-div">Highlight These Skills</div>
+        <div class="tags">${(d.skills_to_highlight||[]).map(s=>`<span class="tag t-green">${s}</span>`).join('')}</div>
+        ${(d.skills_to_acquire||[]).length ? `<div class="section-div">Learn These</div>
+        <div class="tags">${d.skills_to_acquire.map(s=>`<span class="tag t-yellow">${s}</span>`).join('')}</div>` : ''}
+      </div>
+      <div class="card">
+        <div class="card-glow pink"></div>
+        <div class="card-title"><div class="title-icon ti-teal">✉️</div> Cover Letter Tips</div>
+        ${(d.cover_letter_tips||[]).map(t=>`<div class="list-row"><span class="li-icon">📝</span><span>${t}</span></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="projected">
+      <div class="proj-row">
+        <div>
+          <div class="proj-num" style="color:${getColor(ats)}">${ats}</div>
+          <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Current</div>
+        </div>
+        <div class="proj-arrow">→</div>
+        <div>
+          <div class="proj-num" style="color:var(--success)">${proj}</div>
+          <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">After Changes</div>
+        </div>
+      </div>
+      <div class="proj-rec">${d.overall_recommendation||''}</div>
+    </div>`;
+
+  const wrap = document.getElementById('t-results');
+  wrap.innerHTML = html;
+  wrap.classList.add('show');
+  animateMatchBar(match);
+  animateBars();
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
